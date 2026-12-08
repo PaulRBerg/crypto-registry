@@ -23,7 +23,7 @@ GLOBS_PRETTIER := "\"**/*.{md,mdx,yaml,yml}\""
 # ---------------------------------------------------------------------------- #
 
 # Default recipe
-default:
+@default:
     just --list
 
 # Build the project (ESM + .d.ts via tsc)
