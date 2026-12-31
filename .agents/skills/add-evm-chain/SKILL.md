@@ -4,9 +4,9 @@ disable-model-invocation: false
 name: add-evm-chain
 user-invocable: true
 description:
-  Use when adding a new EVM chain to @prb/crypto-registry and propagating it to the evm-atlas skill in
-  ~/projects/agent-skills. This includes Chainlist/Chrome DevTools research, wrapped-native enrichment, verification,
-  commits, and surgical skill publication.
+  Use when adding a new EVM chain to @prb/crypto-registry and propagating it to the evm-atlas skill in ~/skills. This
+  includes Chainlist/Chrome DevTools research, wrapped-native enrichment, verification, commits, and surgical skill
+  publication.
 ---
 
 # Add EVM Chain
@@ -93,8 +93,7 @@ outcome only when the complete local change set passed every required check. Oth
 
 1. Preflight both repositories.
    - In `crypto-registry`, run `git status --short --branch`.
-   - In `~/projects/agent-skills`, run `git status --short --branch`. Use this path even if the prompt says
-     `agents-kills`.
+   - In `~/skills`, run `git status --short --branch`. Use this path even if the prompt says `agents-kills`.
    - Resolve each repository's current branch, upstream, ahead/behind count, dirty paths, and the commands/tools
      required by the workflow. Before describing or authorizing its effects, read the current `@publish-skills` runbook.
    - Check only whether required credentials are available. Never print a credential or decrypted environment.
@@ -158,7 +157,7 @@ outcome only when the complete local change set passed every required check. Oth
    - Return `$commit`'s result as a phase subreceipt. Completion: the intended commit set is verified on the upstream
      ref before publishing `agent-skills`.
 
-7. Update `~/projects/agent-skills`.
+7. Update `~/skills`.
    - Before generating downstream `evm-atlas` data, confirm that the pushed `crypto-registry/data/chains.json` contains
      the requested chain.
    - Edit `skills/evm-atlas/references/atlas-overlays.json` for the new chain.
